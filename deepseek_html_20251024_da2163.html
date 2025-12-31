@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFlow - Streamline Your Business</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for easy customization */
+        :root{
+            primary-color: #4361ee;
+            secondary-color: #3a0ca3;
+            accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Currency Switcher */
+        .currency-switcher {
+            position: relative;
+            display: inline-block;
+        }
+
+        .currency-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .currency-btn:hover {
+            background: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .currency-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            z-index: 1001;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .currency-dropdown.active {
+            display: block;
+        }
+
+        .currency-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .currency-option:last-child {
+            border-bottom: none;
+        }
+
+        .currency-option:hover {
+            background: var(--light-color);
+        }
+
+        .currency-option.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .currency-flag {
+            width: 20px;
+            height: 15px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .currency-code {
+            font-weight: 600;
+            min-width: 40px;
+        }
+
+        .currency-name {
+            flex: 1;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .currency-option.active .currency-name {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e6e9ff 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--light-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-text {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .btn-text {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        /* Feature Detail Pages */
+        .feature-detail {
+            display: none;
+            background: white;
+            padding: 80px 0;
+        }
+
+        .feature-detail.active {
+            display: block;
+        }
+
+        .feature-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .feature-specs {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+        }
+
+        .spec-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--light-color);
+            color: var(--primary-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* About Us Section */
+        .about-us {
+            background-color: var(--light-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+
+        /* Integration Showcase */
+        .integrations {
+            background-color: white;
+            text-align: center;
+        }
+
+        .integration-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .integration-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .integration-logo:hover {
+            transform: translateY(-5px);
+        }
+
+        .integration-logo .logo-img {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+            position: relative;
+        }
+
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-features {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-color);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: #666;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .cta .btn:hover {
+            background: var(--light-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .feature-content, .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-buttons {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .integration-logos {
+                gap: 20px;
+            }
+
+            .integration-logo .logo-img {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .currency-dropdown {
+                right: auto;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">CloudFlow</a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about-us">About Us</a></li>
+                    <li><a href="#integrations">Integrations</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <!-- Currency Switcher -->
+                    <div class="currency-switcher">
+                        <button class="currency-btn" onclick="toggleCurrencyDropdown()">
+                            <i class="fas fa-globe"></i>
+                            <span id="current-currency">USD</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="currency-dropdown" id="currencyDropdown">
+                            <!-- Currency options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline">Login</a>
+                    <a href="#" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Streamline Your Business with CloudFlow</h1>
+                    <p>An all-in-one SaaS platform that helps you automate workflows, manage projects, and collaborate with your team seamlessly.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary">Start Free Trial</a>
+                        <a href="#" class="btn btn-outline">Watch Demo</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="CloudFlow Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview Section -->
+    <section id="features" class="section features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Features</h2>
+                <p>Everything you need to manage your business efficiently in one place</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" onclick="showFeatureDetail('workflow')">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Workflow Automation</h3>
+                    <p>Create custom automation workflows with our drag-and-drop builder.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('email')">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Automation</h3>
+                    <p>Automate email campaigns and follow-ups with personalized templates.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('data')">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Processing</h3>
+                    <p>Automatically process and transform data from multiple sources.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('excel')">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3>Excel Automation</h3>
+                    <p>Automate repetitive Excel tasks and extend functionality.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('integrations')">
+                    <div class="feature-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>API Integrations</h3>
+                    <p>Connect with 50+ apps and services through our platform.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('storage')">
+                    <div class="feature-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Cloud Storage</h3>
+                    <p>Securely store and manage your files with scalable cloud storage.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+                <div class="feature-card" onclick="showFeatureDetail('security')">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Advanced Security</h3>
+                    <p>Enterprise-grade security to keep your data safe and compliant.</p>
+                    <div class="btn-text">Learn More →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Detail: Workflow Automation -->
+    <section id="feature-workflow" class="feature-detail">
+        <div class="container">
+            <div class="back-button" onclick="hideFeatureDetails()">
+                <i class="fas fa-arrow-left"></i> Back to Features
+            </div>
+            <div class="feature-header">
+                <h2>Workflow Automation</h2>
+                <p>Build powerful automation workflows without coding</p>
+            </div>
+            <div class="feature-content">
+                <div>
+                    <h3>Visual Workflow Builder</h3>
+                    <p>Create complex automation workflows using our intuitive drag-and-drop interface. Connect triggers, actions, and conditions to build custom automations tailored to your business needs.</p>
+                    
+                    <div class="feature-specs">
+                        <h4>Key Capabilities</h4>
+                        <div class="spec-item">
+                            <strong>Multi-step Workflows</strong>
+                            <p>Chain multiple actions together in sequence for complex automation scenarios</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Conditional Logic</strong>
+                            <p>Add if/then conditions to create smart workflows that adapt to your data</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Error Handling</strong>
+                            <p>Automatically handle failures and retries with built-in error management</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Real-time Monitoring</strong>
+                            <p>Track workflow execution and performance with detailed analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Workflow Automation" style="width: 100%; border-radius: var(--border-radius);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Detail: Email Automation -->
+    <section id="feature-email" class="feature-detail">
+        <div class="container">
+            <div class="back-button" onclick="hideFeatureDetails()">
+                <i class="fas fa-arrow-left"></i> Back to Features
+            </div>
+            <div class="feature-header">
+                <h2>Email Automation</h2>
+                <p>Automate your email communication with smart templates and sequences</p>
+            </div>
+            <div class="feature-content">
+                <div>
+                    <h3>Smart Email Automation</h3>
+                    <p>Create personalized email campaigns, automated follow-ups, and triggered notifications that engage your customers at the right time.</p>
+                    
+                    <div class="feature-specs">
+                        <h4>Email Features</h4>
+                        <div class="spec-item">
+                            <strong>Personalized Templates</strong>
+                            <p>Dynamic content with customer data and custom variables</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>A/B Testing</strong>
+                            <p>Test different subject lines and content to optimize engagement</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Delivery Optimization</strong>
+                            <p>Smart sending times and rate limiting for better deliverability</p>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Analytics & Tracking</strong>
+                            <p>Monitor open rates, click-through rates, and customer engagement</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4>Supported Email Services</h4>
+                    <div style="display: grid; gap: 15px; margin-top: 20px;">
+                        <div style="background: var(--light-color); padding: 15px; border-radius: var(--border-radius);">
+                            <strong>Gmail/Workspace</strong>
+                            <p>Direct integration with Google's email services</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 15px; border-radius: var(--border-radius);">
+                            <strong>Outlook/Office 365</strong>
+                            <p>Seamless Microsoft email integration</p>
+                        </div>
+                        <div style="background: var(--light-color); padding: 15px; border-radius: var(--border-radius);">
+                            <strong>SMTP Services</strong>
+                            <p>Connect any SMTP-compatible email service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about-us" class="section about-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>About CloudFlow</h2>
+                <p>Learn more about our mission, team, and values</p>
+            </div>
+            
+            <div class="about-content">
+                <div>
+                    <h3>Our Story</h3>
+                    <p>Founded in 2025, CloudFlow emerged from a simple observation: businesses were spending too much time on repetitive tasks and not enough on innovation. We are creating a platform that can automate the mundane and empower teams to focus on what truly matters.</p>
+                    
+                    <p>Today, CloudFlow serves businesses worldwide, helping them streamline operations, reduce costs, and accelerate growth through intelligent automation.</p>
+                    
+                    <h4 style="margin-top: 30px;">Our Mission</h4>
+                    <p>To democratize automation technology, making it accessible and affordable for businesses of all sizes. We believe that every company should have the tools to work smarter, not harder.</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Our Team" style="width: 100%; border-radius: var(--border-radius);">
+                </div>
+            </div>
+            
+            <div style="margin-top: 60px; text-align: center;">
+                <h3>Our Values</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                    <div>
+                        <h4><i class="fas fa-rocket" style="color: var(--primary-color);"></i> Innovation</h4>
+                        <p>We constantly push boundaries to deliver cutting-edge automation solutions that solve real business problems.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-users" style="color: var(--primary-color);"></i> Collaboration</h4>
+                        <p>We believe in the power of teamwork and customer partnership to build the best possible products.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-shield-alt" style="color: var(--primary-color);"></i> Security</h4>
+                        <p>Enterprise-grade security is at the core of everything we build. Your data's safety is our top priority.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-heart" style="color: var(--primary-color);"></i> Customer Success</h4>
+                        <p>We measure our success by our customers' achievements. Your growth is our mission.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="section integrations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Works Where You Work</h2>
+                <p>CloudFlow integrates with the tools you already use</p>
+            </div>
+            <div class="integration-logos">
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <span>Microsoft 365</span>
+                </div>
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <span>Google Workspace</span>
+                </div>
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-slack"></i>
+                    </div>
+                    <span>Slack</span>
+                </div>
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-salesforce"></i>
+                    </div>
+                    <span>Salesforce</span>
+                </div>
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-trello"></i>
+                    </div>
+                    <span>Trello</span>
+                </div>
+                <div class="integration-logo">
+                    <div class="logo-img">
+                        <i class="fab fa-chrome"></i>
+                    </div>
+                    <span>Browser Extension</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that works best for your team with a 14-day free trial</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Starter</h3>
+                        <p>Perfect for small teams</p>
+                    </div>
+                    <div class="price" data-usd="$44" data-eur="€17" data-gbp="£15" data-cad="$25" data-aud="$29" data-jpy="¥2,800" data-inr="₹1,580" data-cny="¥137" data-brl="R$95" data-zar="R349">
+                        $48<span>/month</span>
+
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 5 users</li>
+                        <li><i class="fas fa-check"></i> 15GB storage</li>
+                        <li><i class="fas fa-check"></i> Basic automation</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-times"></i> Advanced workflows</li>
+                        <li><i class="fas fa-times"></i> API access</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3>Professional</h3>
+                        <p>Most popular for growing teams</p>
+                    </div>
+                    <div class="price" data-usd="$49" data-eur="€44" data-gbp="£39" data-cad="$66" data-aud="$75" data-jpy="¥7,200" data-inr="₹4,080" data-cny="¥354" data-brl="R$245" data-zar="R899">
+                        $71<span>/month</span>
+                    
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 20 users</li>
+                        <li><i class="fas fa-check"></i> 100GB storage</li>
+                        <li><i class="fas fa-check"></i> Advanced automation</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Custom workflows</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <p>For large organizations</p>
+                    </div>
+                    <div class="price" data-usd="$99" data-eur="€89" data-gbp="£79" data-cad="$132" data-aud="$149" data-jpy="¥14,500" data-inr="₹8,200" data-cny="¥712" data-brl="R$495" data-zar="R1,799">
+                        $134<span>/month</span>
+                        
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited users</li>
+                        <li><i class="fas fa-check"></i> 1TB storage</li>
+                        <li><i class="fas fa-check"></i> Custom workflows</li>
+                        <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                        <li><i class="fas fa-check"></i> Custom analytics</li>
+                        <li><i class="fas fa-check"></i> Unlimited integrations</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Get answers to the most common questions about CloudFlow</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-column">
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            How does the automation work?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>CloudFlow uses a visual workflow builder that lets you create automations by connecting triggers and actions. No coding required - just drag and drop!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I integrate with other apps?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We support 50+ integrations including Slack, Google Workspace, Microsoft 365, Salesforce, and many more through our API.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Is my data secure?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We use enterprise-grade security measures including end-to-end encryption, regular security audits, and compliance with industry standards.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-column">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do you offer custom automation development?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our Enterprise plan includes custom automation development and dedicated support to build workflows specific to your business needs.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What kind of support do you offer?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We offer email support for all plans, with priority support for Professional and 24/7 dedicated support for Enterprise customers.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I try before I buy?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We offer a 14-day free trial with full access to all Professional features. No credit card required to start.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Streamline Your Business?</h2>
+            <p>Join other teams who use CloudFlow to work smarter, not harder.</p>
+            <a href="#" class="btn">Start Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>CloudFlow</h3>
+                    <p>Streamline your business operations with our all-in-one automation platform designed for modern teams.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#integrations">Integrations</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                        <li><a href="#">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about-us">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CloudFlow. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Currency Configuration
+        const currencies = [
+            { code: 'USD', name: 'US Dollar', symbol: '$', flag: '🇺🇸', rate: 1 },
+            { code: 'EUR', name: 'Euro', symbol: '€', flag: '🇪🇺', rate: 0.92 },
+            { code: 'GBP', name: 'British Pound', symbol: '£', flag: '🇬🇧', rate: 0.79 },
+            { code: 'CAD', name: 'Canadian Dollar', symbol: '$', flag: '🇨🇦', rate: 1.35 },
+            { code: 'AUD', name: 'Australian Dollar', symbol: '$', flag: '🇦🇺', rate: 1.52 },
+            { code: 'JPY', name: 'Japanese Yen', symbol: '¥', flag: '🇯🇵', rate: 147.50 },
+            { code: 'INR', name: 'Indian Rupee', symbol: '₹', flag: '🇮🇳', rate: 83.20 },
+            { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', flag: '🇨🇳', rate: 7.18 },
+            { code: 'BRL', name: 'Brazilian Real', symbol: 'R$', flag: '🇧🇷', rate: 4.98 },
+            { code: 'ZAR', name: 'South African Rand', symbol: 'R', flag: '🇿🇦', rate: 18.37 }
+        ];
+
+        let currentCurrency = 'USD';
+        let currencyoption = 'ZAR' 
+
+        // Initialize Currency Switcher
+        function initCurrencySwitcher() {
+            const dropdown = document.getElementById('currencyDropdown');
+            
+            currencies.forEach(currency => {
+                const option = document.createElement('div');
+                option.className = `currency-option ${currency.code === currentCurrency ? 'active' : ''}`;
+                option.innerHTML = `
+                    <span class="currency-flag">${currency.flag}</span>
+                    <span class="currency-code">${currency.code}</span>
+                    <span class="currency-name">${currency.name}</span>
+                `;
+                option.addEventListener('click', () => selectCurrency(currency.code));
+                dropdown.appendChild(option);
+            });
+        }
+
+        // Toggle Currency Dropdown
+        function toggleCurrencyDropdown() {
+            const dropdown = document.getElementById('currencyDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Select Currency
+        function selectCurrency(currencyCode) {
+            currentCurrency = currencyCode;
+            const dropdown = document.getElementById('currencyDropdown');
+            const currentCurrencyElement = document.getElementById('current-currency');
+            
+            // Update current currency display
+            currentCurrencyElement.textContent = currencyCode;
+            
+            // Update active state in dropdown
+            document.querySelectorAll('.currency-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.currency-option:nth-child(${currencies.findIndex(c => c.code === currencyCode) + 1})`).classList.add('active');
+            
+            // Update prices
+            updatePrices(currencyCode);
+            
+            // Close dropdown
+            dropdown.classList.remove('active');
+        }
+
+        // Update Prices based on selected currency
+        function updatePrices(currencyCode) {
+            const currency = currencies.find(c => c.code === currencyCode);
+            const priceElements = document.querySelectorAll('.price');
+            
+            priceElements.forEach(element => {
+                const usdPrice = parseFloat(element.getAttribute('data-usd').replace(/[^\d.]/g, ''));
+                const convertedPrice = usdPrice * currency.rate;
+                
+                // Format the price based on currency
+                let formattedPrice;
+                if (currencyCode === 'JPY' || currencyCode === 'CNY') {
+                    formattedPrice = `${currency.symbol}${Math.round(convertedPrice).toLocaleString()}`;
+                } else if (currencyCode === 'INR') {
+                    formattedPrice = `${currency.symbol}${Math.round(convertedPrice).toLocaleString()}`;
+                } else {
+                    formattedPrice = `${currency.symbol}${Math.round(convertedPrice)}`;
+                }
+                
+                element.innerHTML = `${formattedPrice}<span>/month</span>`;
+            });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const currencySwitcher = document.querySelector('.currency-switcher');
+            if (!currencySwitcher.contains(event.target)) {
+                document.getElementById('currencyDropdown').classList.remove('active');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const navButtons = document.querySelector('.nav-buttons');
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                navButtons.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navButtons.style.display = 'flex';
+                
+                // Adjust for mobile
+                if (window.innerWidth <= 768) {
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.background = 'white';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.boxShadow = '0 10px 15px rgba(0,0,0,0.1)';
+                    
+                    navButtons.style.flexDirection = 'column';
+                    navButtons.style.position = 'absolute';
+                    navButtons.style.top = 'calc(100% + 180px)';
+                    navButtons.style.left = '0';
+                    navButtons.style.width = '100%';
+                    navButtons.style.background = 'white';
+                    navButtons.style.padding = '20px';
+                    navButtons.style.boxShadow = '0 10px 15px rgba(0,0,0,0.1)';
+                }
+            }
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').style.display = 'none';
+                        document.querySelector('.nav-buttons').style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Feature Detail Navigation
+        function showFeatureDetail(feature) {
+            // Hide all feature details
+            document.querySelectorAll('.feature-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Hide features overview
+            document.getElementById('features').style.display = 'none';
+            
+            // Show selected feature detail
+            document.getElementById(`feature-${feature}`).classList.add('active');
+            
+            // Scroll to top of feature detail
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideFeatureDetails() {
+            // Hide all feature details
+            document.querySelectorAll('.feature-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Show features overview
+            document.getElementById('features').style.display = 'block';
+            
+            // Scroll to features section
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize currency switcher when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initCurrencySwitcher();
+        });
+    </script>
+</body>
+</html>
